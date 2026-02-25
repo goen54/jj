@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ruta Bikini Emprendedora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --cream: #FFFDF9;
+        --soft-cream: #F9F5F0;
+        --coral: #FF8A71;
+        --coral-dark: #E6765D;
+        --peach: #FFD3B6;
+        --text: #4A3F35;
+        --text-light: #7D6E63;
+        --white: #FFFFFF;
+        --shadow: rgba(0, 0, 0, 0.05);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--cream);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      h1, h2, h3 {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: var(--coral);
+        color: var(--white);
+        padding: 18px 32px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(255, 138, 113, 0.3);
+        text-align: center;
+        width: 100%;
+        max-width: 400px;
+        margin: 20px auto;
+      }
+
+      .btn:hover {
+        background-color: var(--coral-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 138, 113, 0.4);
+      }
+
+      .card {
+        background: var(--white);
+        border-radius: 24px;
+        padding: 30px;
+        box-shadow: 0 10px 30px var(--shadow);
+        margin-bottom: 30px;
+        border: 1px solid rgba(0,0,0,0.02);
+      }
+
+      /* Hero Section */
+      .hero {
+        text-align: center;
+        background: linear-gradient(180deg, var(--peach) 0%, var(--cream) 100%);
+        padding-top: 80px;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: var(--text);
+      }
+
+      .hero .subtitle {
+        font-size: 1.2rem;
+        color: var(--text-light);
+        margin-bottom: 30px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-text {
+        font-size: 1.1rem;
+        margin-bottom: 40px;
+      }
+
+      .hero-text p {
+        margin-bottom: 10px;
+      }
+
+      /* Blocks */
+      .block-title {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 40px;
+      }
+
+      .list-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 15px;
+      }
+
+      .check {
+        color: var(--coral);
+        font-weight: bold;
+      }
+
+      .benefit-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      @media (min-width: 600px) {
+        .benefit-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .benefit-card {
+        background: var(--soft-cream);
+        padding: 20px;
+        border-radius: 18px;
+      }
+
+      .benefit-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Pricing */
+      .pricing-section {
+        background-color: var(--soft-cream);
+      }
+
+      .plan {
+        border: 2px solid transparent;
+        transition: border-color 0.3s ease;
+      }
+
+      .plan.featured {
+        border-color: var(--coral);
+        position: relative;
+      }
+
+      .plan.featured::top {
+        content: "MÁS RECOMENDADO";
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--coral);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .price {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--coral);
+        margin: 20px 0;
+      }
+
+      /* FAQ */
+      .faq-item {
+        margin-bottom: 25px;
+      }
+
+      .faq-item h4 {
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--text);
+        color: var(--soft-cream);
+        padding: 40px 0;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      footer p {
+        opacity: 0.8;
+        margin-bottom: 10px;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 4px 12px;
+        background: var(--peach);
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+      }
+
+      .testimonial {
+        font-style: italic;
+        border-left: 3px solid var(--coral);
+        padding-left: 20px;
+        margin-bottom: 20px;
+      }
+
+      .guarantee {
+        text-align: center;
+        border: 2px dashed var(--coral);
+        padding: 40px;
+        border-radius: 24px;
+      }
+
+      .badge {
+        font-size: 3rem;
+        margin-bottom: 10px;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- BLOCO 1 — VENDA IMEDIATA -->
+    <section class="hero">
+      <div class="container">
+        <h1>En 24 horas puedes crear tu primera bikini y dar tu primer paso real como emprendedora.</h1>
+        <p class="subtitle">Aunque hoy no sepas crochet, aquí tienes la Ruta Paso a Paso para empezar a vender sin improvisar.</p>
+        
+        <div class="hero-text">
+          <p>Hoy estás confundida.</p>
+          <p>No sabes qué hacer primero.</p>
+          <p><strong>Mañana puedes tener tu primera bikini lista.</strong></p>
+          <p>La diferencia no es talento. Es tener el orden correcto.</p>
+          <p>La Ruta Bikini Emprendedora te muestra exactamente qué aprender, qué modelo hacer primero y cómo empezar a vender desde cero.</p>
+          <p>Sin caos. Sin perder tiempo. Sin improvisar.</p>
+        </div>
+
+        <a href="#oferta" class="btn">👉 QUIERO EMPEZAR AHORA</a>
+      </div>
+    </section>
+
+    <!-- BLOCO 2 — DEMONSTRATIVO -->
+    <section>
+      <div class="container">
+        <h2 class="block-title">🧶 Esto es exactamente lo que recibes hoy:</h2>
+        
+        <div class="card">
+          <h3>📘 Ebook Ruta Bikini Emprendedora</h3>
+          <div class="list-item"><span class="check">✔</span> 4 etapas organizadas</div>
+          <div class="list-item"><span class="check">✔</span> +60 modelos de bikinis</div>
+          <div class="list-item"><span class="check">✔</span> +600 patrones (escritos + gráficos)</div>
+          <div class="list-item"><span class="check">✔</span> Tablas de medidas</div>
+          <div class="list-item"><span class="check">✔</span> Guía de materiales</div>
+          <div class="list-item"><span class="check">✔</span> Técnicas paso a paso</div>
+        </div>
+
+        <div class="card">
+          <h3>🎥 Curso en Video “De Cero a Experta”</h3>
+          <div class="list-item"><span class="check">✔</span> Clases grabadas</div>
+          <div class="list-item"><span class="check">✔</span> Demostraciones reales</div>
+          <div class="list-item"><span class="check">✔</span> Desde nivel principiante</div>
+        </div>
+
+        <div class="card">
+          <h3>👩💻 Acceso inmediato</h3>
+          <div class="list-item"><span class="check">✔</span> Llega a tu correo</div>
+          <div class="list-item"><span class="check">✔</span> Descarga directa</div>
+          <div class="list-item"><span class="check">✔</span> Empiezas hoy mismo</div>
+        </div>
+
+        <div class="card">
+          <h3>🤝 Comunidad privada</h3>
+          <div class="list-item"><span class="check">✔</span> Resuelves dudas</div>
+          <div class="list-item"><span class="check">✔</span> Compartes avances</div>
+          <div class="list-item"><span class="check">✔</span> No estás sola</div>
+        </div>
+
+        <p style="text-align: center; font-weight: 600;">Sin teoría innecesaria. Sin contenido desordenado. Todo estructurado para empezar correctamente.</p>
+      </div>
+    </section>
+
+    <!-- BLOCO 3 — BENEFÍCIOS -->
+    <section style="background-color: var(--soft-cream);">
+      <div class="container">
+        <h2 class="block-title">✨ Lo que realmente cambia cuando dejas de estar perdida y empiezas con dirección:</h2>
+        
+        <div class="benefit-grid">
+          <div class="benefit-card">
+            <h3>🧠 Dejas de sentirte confundida</h3>
+            <p>Ya no pasas horas pensando “¿qué hago primero?”. Tienes un camino claro.</p>
+          </div>
+          <div class="benefit-card">
+            <h3>🧵 Terminas tu primera bikini en 24 horas</h3>
+            <p>Y la miras pensando: “Sí puedo hacer esto.”</p>
+          </div>
+          <div class="benefit-card">
+            <h3>📲 Publicas sin miedo</h3>
+            <p>No improvisas. Sabes que estás haciendo el modelo correcto para empezar.</p>
+          </div>
+          <div class="benefit-card">
+            <h3>💰 Recibes tu primer mensaje de interés</h3>
+            <p>Y por primera vez… sientes que esto puede convertirse en algo real.</p>
+          </div>
+          <div class="benefit-card">
+            <h3>📏 No te bloqueas con los talles</h3>
+            <p>Sabes ajustarlos. Sabes cómo adaptarlos. No dependes de adivinar.</p>
+          </div>
+          <div class="benefit-card">
+            <h3>🔥 Empiezas a verte como emprendedora</h3>
+            <p>No como alguien “intentando”. Sino como alguien que ya empezó.</p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; font-size: 1.2rem; font-style: italic;">
+          Esto no es solo aprender crochet. Es dejar de pensar tanto… y empezar a actuar.
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCO 4 — HEADLINE DE URGÊNCIA -->
+    <section>
+      <div class="container" style="text-align: center;">
+        <h2 style="margin-bottom: 20px;">Tu primera bikini puede estar lista en 24 horas.</h2>
+        <p>Cada día que postergas es un día más sintiéndote confundida.</p>
+        <p>No necesitas más ideas. Necesitas el orden correcto para empezar.</p>
+        <p style="margin-top: 20px; font-weight: 600;">Empieza hoy. Mañana puedes estar terminando tu primera pieza.</p>
+        <a href="#oferta" class="btn">👉 QUIERO EMPEZAR AHORA</a>
+      </div>
+    </section>
+
+    <!-- BLOCO 5: IDEAL PARA VOCÊ QUE DESEJA -->
+    <section style="background-color: var(--peach);">
+      <div class="container">
+        <h2 class="block-title">💛 Esto es ideal para ti si…</h2>
+        <div class="card">
+          <div class="list-item"><span class="check">✔</span> Quieres empezar a vender bikinis pero no sabes qué hacer primero</div>
+          <div class="list-item"><span class="check">✔</span> Sientes que tienes ganas… pero te falta dirección</div>
+          <div class="list-item"><span class="check">✔</span> No sabes qué modelo hacer para comenzar</div>
+          <div class="list-item"><span class="check">✔</span> Tienes miedo de perder tiempo haciendo lo incorrecto</div>
+          <div class="list-item"><span class="check">✔</span> No sabes si empezar por aprender puntos básicos o ya hacer modelos</div>
+          <div class="list-item"><span class="check">✔</span> Quieres generar ingresos desde casa</div>
+          <div class="list-item"><span class="check">✔</span> No quieres un hobby… quieres algo que funcione</div>
+          <div class="list-item"><span class="check">✔</span> Te gustaría recibir tu primer pedido y decir: “Esto lo hice yo.”</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCO — PROVA SOCIAL -->
+    <section>
+      <div class="container">
+        <h2 class="block-title">💬 Mira lo que está pasando con otras chicas que ya empezaron:</h2>
+        
+        <div class="testimonial">
+          <p>“Pensé que iba a ser difícil, pero en un día ya tenía mi primera bikini lista. Nunca había hecho una antes.”</p>
+          <small>— Camila R.</small>
+        </div>
+
+        <div class="testimonial">
+          <p>“Lo que más me ayudó fue saber exactamente qué modelo hacer primero. Antes estaba perdida.”</p>
+          <small>— Valentina M.</small>
+        </div>
+
+        <div class="testimonial">
+          <p>“Subí mi primera bikini a Instagram y recibí mis primeros mensajes en la misma semana.”</p>
+          <small>— Daniela S.</small>
+        </div>
+
+        <div class="testimonial">
+          <p>“La guía para principiantes me dio confianza. No sabía nada de crochet.”</p>
+          <small>— Sofía L.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCO — TODO LO QUE RECIBES -->
+    <section style="background-color: var(--soft-cream);">
+      <div class="container">
+        <h2 class="block-title">📦 Ruta Bikini Emprendedora incluye:</h2>
+        
+        <div class="card">
+          <h3>📘 Ebook Paso a Paso (4 Etapas)</h3>
+          <div class="list-item"><span class="check">✔</span> Qué aprender primero</div>
+          <div class="list-item"><span class="check">✔</span> Qué bikinis hacer para empezar</div>
+          <div class="list-item"><span class="check">✔</span> Cómo prepararte para vender</div>
+          <div class="list-item"><span class="check">✔</span> Cómo dar tus primeros pasos</div>
+        </div>
+
+        <div class="card">
+          <h3>🧵 +60 Modelos Vendibles</h3>
+          <p>Organizados por nivel.</p>
+        </div>
+
+        <div class="card">
+          <h3>📝 +600 Patrones</h3>
+          <div class="list-item"><span class="check">✔</span> Escritos</div>
+          <div class="list-item"><span class="check">✔</span> Con gráficos</div>
+        </div>
+
+        <div class="card">
+          <h3>📏 Tablas de Medidas</h3>
+          <p>Para ajustar talles sin improvisar.</p>
+        </div>
+
+        <div class="card">
+          <h3>🧶 Guía de Materiales</h3>
+          <p>Qué usar y qué comprar.</p>
+        </div>
+
+        <div class="card">
+          <h3>🎥 Curso en Video “De Cero a Experta”</h3>
+          <p>Clases grabadas desde nivel principiante.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCO — BÔNUS -->
+    <section>
+      <div class="container">
+        <h2 class="block-title">🎁 Y no solo recibes los bikinis…</h2>
+        <p style="text-align: center; margin-bottom: 30px;">Recibes todo esto para que realmente puedas vender:</p>
+
+        <div class="card">
+          <h3>🎁 +30 Patrones de Bolsos al Crochet</h3>
+          <p>Porque vender solo bikinis limita tus ingresos. Aquí puedes ofrecer conjuntos completos.</p>
+        </div>
+
+        <div class="card">
+          <h3>🎁 Sombreros al Crochet</h3>
+          <p>Más productos. Más opciones. Más dinero por cliente.</p>
+        </div>
+
+        <div class="card">
+          <h3>🎁 Comunidad Privada</h3>
+          <p>Si te quedas con dudas, abandonas. Aquí no te quedas sola.</p>
+        </div>
+
+        <div class="card">
+          <h3>🎁 Guía de Símbolos y Abreviaturas</h3>
+          <p>Para que ningún patrón vuelva a confundirte.</p>
+        </div>
+
+        <div class="card">
+          <h3>🎁 Súper Guía para Principiantes</h3>
+          <p>Desde cero real. Sin experiencia previa.</p>
+        </div>
+
+        <p style="text-align: center; font-weight: 600; margin-top: 20px;">No es solo aprender. Es tener todo lo necesario para empezar sin excusas.</p>
+      </div>
+    </section>
+
+    <!-- BLOCO — OFERTA E VALORES -->
+    <section id="oferta" class="pricing-section">
+      <div class="container">
+        <h2 class="block-title">🔥 Elige tu plan y empieza hoy</h2>
+
+        <!-- PLAN BÁSICO -->
+        <div class="card plan">
+          <span class="tag">🥉 PLAN BÁSICO</span>
+          <h3>Incluye:</h3>
+          <ul style="list-style: none; margin: 20px 0;">
+            <li class="list-item"><span class="check">✔</span> Ebook Ruta Bikini Emprendedora (4 etapas)</li>
+            <li class="list-item"><span class="check">✔</span> +60 Modelos de bikinis</li>
+            <li class="list-item"><span class="check">✔</span> +600 Patrones (escritos + gráficos)</li>
+            <li class="list-item"><span class="check">✔</span> Tablas de Medidas</li>
+            <li class="list-item"><span class="check">✔</span> Guía de Materiales</li>
+            <li class="list-item"><span class="check">✔</span> Curso en Video “De Cero a Experta”</li>
+            <li class="list-item"><span class="check">✔</span> Garantía 7 días</li>
+          </ul>
+          <p>Empiezas hoy con todo lo esencial para crear y vender tu primera bikini.</p>
+          <div class="price">Hoy por solo $4 USD</div>
+          <a href="#" class="btn">👉 QUIERO EMPEZAR CON EL PLAN BÁSICO</a>
+        </div>
+
+        <div style="text-align: center; margin: 40px 0;">
+          <h3 style="margin-bottom: 10px;">✨ Antes de decidir…</h3>
+          <p>Muchas empiezan con el básico… y luego vuelven por el completo cuando quieren más productos y más apoyo.</p>
+          <p>Si quieres empezar con todo desde el principio, mira esto:</p>
+        </div>
+
+        <!-- PLAN COMPLETO -->
+        <div class="card plan featured">
+          <div style="background: var(--coral); color: white; padding: 5px 15px; border-radius: 20px; display: inline-block; font-size: 0.8rem; margin-bottom: 15px; font-weight: 600;">MÁS RECOMENDADO</div>
+          <br>
+          <span class="tag" style="background: var(--coral); color: white;">🥇 PLAN COMPLETO</span>
+          <h3>Incluye TODO el Plan Básico y además:</h3>
+          <ul style="list-style: none; margin: 20px 0;">
+            <li class="list-item"><span class="check">✔</span> <strong>Todo lo del Plan Básico</strong></li>
+            <li class="list-item"><span class="check">🎁</span> Bolsos al Crochet</li>
+            <li class="list-item"><span class="check">🎁</span> Sombreros al Crochet</li>
+            <li class="list-item"><span class="check">🎁</span> Comunidad Privada</li>
+            <li class="list-item"><span class="check">🎁</span> Guía de Símbolos y Abreviaturas</li>
+            <li class="list-item"><span class="check">🎁</span> Súper Guía para Principiantes</li>
+          </ul>
+          <p>Más productos. Más soporte. Más oportunidades de ingreso.</p>
+          <p>Por solo $3 USD adicionales, tienes el ecosistema completo para emprender sin límites.</p>
+          <div class="price">Hoy por $7 USD</div>
+          <a href="#" class="btn" style="background-color: var(--text);">👉 QUIERO EL PLAN COMPLETO</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCO: GARANTÍA -->
+    <section>
+      <div class="container">
+        <div class="guarantee">
+          <span class="badge">🛡</span>
+          <h2>Garantía de 7 Días</h2>
+          <p>Tienes 7 días para revisar todo el contenido con calma.</p>
+          <p>Si entras, miras el material y sientes que no es para ti, puedes pedir tu reembolso.</p>
+          <p>Sin preguntas incómodas. Sin explicaciones largas.</p>
+          <p style="margin-top: 20px; font-weight: 600; color: var(--coral);">El riesgo no es tuyo. Es mío.</p>
+          <p style="margin-top: 10px;">Empieza tranquila. Prueba. Y decide con seguridad.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCO 9: PERGUNTAS FREQUENTES -->
+    <section style="background-color: var(--soft-cream);">
+      <div class="container">
+        <h2 class="block-title">❓ Preguntas Frecuentes</h2>
+        
+        <div class="faq-item">
+          <h4>❓ ¿Necesito saber crochet para empezar?</h4>
+          <p>No. El material incluye una Súper Guía para Principiantes y clases en video desde nivel básico. Puedes empezar desde cero.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>❓ ¿De verdad puedo hacer mi primera bikini en 24 horas?</h4>
+          <p>Sí. Siguiendo el paso a paso y comenzando con los modelos iniciales, es totalmente posible.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>❓ ¿Los patrones son fáciles de entender?</h4>
+          <p>Sí. Incluyen explicación escrita y gráficos, además de una guía de símbolos y abreviaturas.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>❓ ¿Puedo vender las bikinis que haga?</h4>
+          <p>Sí. Puedes vender todo lo que produzcas con los modelos incluidos.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>❓ ¿Cómo recibo el contenido?</h4>
+          <p>Después del pago, recibes acceso inmediato por correo electrónico. Descargas y empiezas el mismo día.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>❓ ¿Y si no me gusta o no es para mí?</h4>
+          <p>Tienes 7 días de garantía. Si no estás satisfecha, puedes solicitar reembolso.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>❓ ¿La comunidad tiene costo adicional?</h4>
+          <p>No. Está incluida dentro del Plan Completo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCO 10: RODAPÉ -->
+    <footer>
+      <div class="container">
+        <h3>Ruta Bikini Emprendedora</h3>
+        <p>Producto digital con acceso inmediato.</p>
+        <p>Este sitio no está afiliado a Instagram ni a ninguna otra plataforma.</p>
+        <p>Los resultados pueden variar según tu dedicación y aplicación.</p>
+        <p>© Todos los derechos reservados.</p>
+        <p>Si tienes dudas, puedes escribirnos dentro de la comunidad o al correo de soporte.</p>
+      </div>
+    </footer>
+
+  </body>
+</html>
+
